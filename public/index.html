@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090d12">
+    <meta name="description" content="Look up League of Legends player profiles and ranked stats with Riot Games API.">
+    <title>Rift Report — Summoner lookup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Rift Report home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>RIFT<span class="brand-light">REPORT</span></span>
+        </a>
+        <span class="live-label"><span class="live-dot"></span> RIOT GAMES API</span>
+      </header>
+
+      <main>
+        <section class="intro">
+          <p class="eyebrow"><span>PLAYER INTELLIGENCE</span><span class="eyebrow-rule"></span> SUMMONER'S RIFT</p>
+          <h1>Know your<br><span class="title-accent">next move.</span></h1>
+          <p class="intro-copy">A closer look at the player behind the name.<br>Search a Riot ID to reveal ranked stats and recent matches.</p>
+          <div class="decorative-orbit orbit-one"></div>
+          <div class="decorative-orbit orbit-two"></div>
+          <div class="hero-sigil" aria-hidden="true"><span>R</span><i></i></div>
+        </section>
+
+        <section class="lookup-panel" aria-labelledby="lookup-title">
+          <div class="panel-heading">
+            <div>
+              <p class="section-index">01 / PLAYER SEARCH</p>
+              <h2 id="lookup-title">Find a summoner</h2>
+            </div>
+            <span class="secure-note"><span class="shield-icon">◆</span> KEY STAYS SERVER-SIDE</span>
+          </div>
+          <form id="lookup-form">
+            <label class="field">
+              <span>RIOT ID</span>
+              <input id="game-name" name="gameName" autocomplete="off" placeholder="Game name" required maxlength="64">
+            </label>
+            <span class="tag-separator" aria-hidden="true">#</span>
+            <label class="field tagline-field">
+              <span>TAGLINE</span>
+              <input id="tag-line" name="tagLine" autocomplete="off" placeholder="Tag" required maxlength="16">
+            </label>
+            <label class="field region-field">
+              <span>REGION</span>
+              <select id="platform" name="platform">
+                <option value="na1">NORTH AMERICA</option>
+                <option value="br1">BRAZIL</option>
+                <option value="la1">LATAM NORTH</option>
+                <option value="la2">LATAM SOUTH</option>
+                <option value="euw1">EUROPE WEST</option>
+                <option value="eun1">EUROPE NORDIC/EAST</option>
+                <option value="tr1">TURKEY</option>
+                <option value="ru">RUSSIA</option>
+                <option value="kr">KOREA</option>
+                <option value="jp1">JAPAN</option>
+                <option value="oc1">OCEANIA</option>
+                <option value="ph2">PHILIPPINES</option>
+                <option value="sg2">SINGAPORE</option>
+                <option value="th2">THAILAND</option>
+                <option value="tw2">TAIWAN</option>
+                <option value="vn2">VIETNAM</option>
+              </select>
+            </label>
+            <button type="submit" id="search-button">
+              <span class="button-label">SEARCH PLAYER</span><span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+          </form>
+          <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="result" class="result-section" aria-live="polite" hidden>
+          <div class="result-topline">
+            <p class="section-index">02 / PROFILE REPORT</p>
+            <span class="data-source"><span class="live-dot"></span> LIVE PLAYER DATA</span>
+          </div>
+          <article class="profile-card" id="profile-card">
+            <div class="profile-main">
+              <div class="level-emblem" id="level-emblem"><span id="summoner-level">—</span><small>LEVEL</small></div>
+              <div class="player-name">
+                <span class="player-label">SUMMONER</span>
+                <h2><span id="player-name">—</span><span class="player-tag">#<span id="player-tag">—</span></span></h2>
+                <p id="player-region" class="player-region">LEAGUE OF LEGENDS · RANKED PROFILE</p>
+              </div>
+              <div class="rank-summary">
+                <span class="player-label">RANKED QUEUES</span>
+                <strong id="queue-count">0</strong>
+                <small>ACTIVE</small>
+              </div>
+            </div>
+            <div class="rank-grid" id="rank-grid"></div>
+            <section class="match-section" aria-labelledby="matches-title">
+              <div class="match-heading">
+                <div>
+                  <p class="section-index">03 / MATCH HISTORY</p>
+                  <h3 id="matches-title">Recent matches</h3>
+                </div>
+                <div class="match-tabs" role="group" aria-label="Choose match type">
+                  <button class="match-tab is-active" type="button" data-match-type="ranked" aria-pressed="true">RANKED</button>
+                  <button class="match-tab" type="button" data-match-type="unranked" aria-pressed="false">UNRANKED</button>
+                </div>
+              </div>
+              <div class="match-list" id="match-list" aria-live="polite"></div>
+            </section>
+            <div class="profile-footer"><span>RIOT GAMES DEVELOPER API</span><span class="footer-divider"></span><span>DATA MAY BE SUBJECT TO RATE LIMITS</span></div>
+          </article>
+        </section>
+
+        <section class="empty-state" id="empty-state">
+          <div class="empty-icon" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p>YOUR SCOUTING REPORT AWAITS</p>
+          <span>Enter a Riot ID above to get started.</span>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>RIOT GAMES API · BUILT FOR THE RIFT</span>
+        <span>NOT ENDORSED BY RIOT GAMES</span>
+      </footer>
+    </div>
+    <script src="https://unpkg.com/popmotion@8.1.24/dist/popmotion.global.min.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
